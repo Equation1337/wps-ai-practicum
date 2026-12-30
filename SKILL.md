@@ -16,6 +16,8 @@ description: 在 WPS 实训室进行 AI 写作简历、AI 条件格式、AI 演�
 
 ## 按需执行
 
+- 300 分 AI 写作套题先读 [三题复评记录](references/writing.md)。重开后先查答题卡和本轮附件，分别记录已应用、已保存、已提交、已评分。
+
 - 简历或演示稿请读 [写作和设计](references/office.md)。
 - 表格请读 [七条条件格式](references/data.md)，先确认列义，保留单元格值、公式和无关规则。
 - 需要解释历史错误、训练新操作者时读 [案例复盘](references/case.md)。
