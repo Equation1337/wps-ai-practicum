@@ -82,7 +82,23 @@ def paragraphs(z, headings):
     texts = ["".join(t.text or "" for t in p.iter()
                      if t.tag.endswith("}t")).strip()
              for p in body.findall(".//{*}p")]
-    return dict(paragraphs=len(texts), standalone={h: texts.count(h) for h in headings})
+    result = dict(paragraphs=len(texts), standalone={h: texts.count(h) for h in headings})
+    table_ids = {p: i for i, table in enumerate(body.findall(".//{*}tbl"), 1)
+                 for p in table.findall(".//{*}p")}
+    rows = [(table_ids.get(p), len("".join(s.split())), s)
+            for p, s in zip(body.findall(".//{*}p"), texts) if s]
+    result["evaluation"] = []
+    for i, (table, _, label) in enumerate(rows):
+        if label.rstrip("：:") != "自我评价" or table is None:
+            continue
+        tail = rows[i + 1:]
+        inside = [n for t, n, _ in tail if t == table]
+        later = [n for t, n, _ in tail if t and t != table]
+        outside = [n for t, n, _ in tail if t is None]
+        result["evaluation"].append(dict(table=table, same_table_chars=inside,
+                                         other_table_chars=later, outside_table_chars=outside,
+                                         review=len(inside) != 1 or bool(outside or later)))
+    return result
 
 
 def main():
