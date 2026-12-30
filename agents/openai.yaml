@@ -1,0 +1,4 @@
+interface:
+  display_name: "WPS AI 实训复核"
+  short_description: "核对 WPS AI 写作、表格和演示实训的操作过程、格式与评分结果"
+  default_prompt: "使用 $wps-ai-practicum 核对本轮评分点，只修复失分项并检查云端答卷。"
